@@ -1,0 +1,81 @@
+----------------------------------loader.py------------------------------------------------------------
+Loaded 275 documents
+
+--- Document 1 ---
+Metadata: {'domain': 'Docker', 'filename': '_index.md', 'path': 'data\\raw\\Docker\\engine\\_index.md'}
+Text preview: ---
+title: Docker Engine
+weight: 10
+description: Find a comprehensive overview of Docker Engine, including how to install, storage details, networking, and more
+keywords: Engine
+params:
+  sidebar:
+    group: Open source
+grid:
+- title: Install Docker Engine
+  description: Learn how to install the ope
+
+--- Document 2 ---
+Metadata: {'domain': 'Docker', 'filename': 'docker-overview.md', 'path': 'data\\raw\\Docker\\get-started\\docker-overview.md'}
+Text preview: ---
+description: Get an in-depth overview of the Docker platform including what it can
+  be used for, the architecture it employs, and its underlying technology.
+keywords: what is a docker, docker daemon, why use docker, docker architecture, what
+  to use docker for, docker client, what is docker fo
+
+--- Document 3 ---
+Metadata: {'domain': 'Docker', 'filename': 'get-docker.md', 'path': 'data\\raw\\Docker\\get-started\\get-docker.md'}
+Text preview: ---
+description: Download and install Docker on the platform of your choice, including
+  Mac, Linux, or Windows.
+keywords: install docker, docker download, download docker, docker installation, how
+  to install docker, get docker, docker locally
+title: Get Docker
+weight: 10
+aliases:
+ - /install/
+ -
+
+----------------------------------Chunker.py-----------------------------------------------------------
+PS C:\Users\neera\Documents\RAG TUTORIALS\dev-docs-rag> python main.py
+Original documents: 275
+Total chunks: 3549
+
+--- Chunk 1 ---
+Metadata: {'domain': 'Docker', 'filename': '_index.md', 'path': 'data/raw/Docker/engine/_index.md', 'chunk_id': 0}
+Text preview: ---
+title: Docker Engine
+weight: 10
+description: Find a comprehensive overview of Docker Engine, including how to install, storage details, networking, and more
+keywords: Engine
+params:
+  sidebar:
+    group: Open source
+grid:
+- title: Install Docker Engine
+  description: Learn how to install the ope
+
+--- Chunk 2 ---
+Metadata: {'domain': 'Docker', 'filename': '_index.md', 'path': 'data/raw/Docker/engine/_index.md', 'chunk_id': 1}
+Text preview:  resources.
+  icon: content_cut
+  link: /config/pruning
+- title: Configure the daemon
+  description: Delve into the configuration options of the Docker daemon.
+  icon: tune
+  link: /config/daemon
+- title: Rootless mode
+  description: Run Docker without root privileges.
+  icon: security
+  link: /engi
+
+--- Chunk 3 ---
+Metadata: {'domain': 'Docker', 'filename': '_index.md', 'path': 'data/raw/Docker/engine/_index.md', 'chunk_id': 2}
+Text preview: ng your applications. Docker Engine acts as a client-server
+application with:
+
+- A server with a long-running daemon process
+  [`dockerd`](/reference/cli/dockerd).
+- APIs which specify interfaces that programs can use to talk to and instruct
+  the Docker daemon.
+- A command line interface (CLI) clie
