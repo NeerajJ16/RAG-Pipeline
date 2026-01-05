@@ -1,60 +1,43 @@
-from dataclasses import dataclass
+# rag/loader.py
 from pathlib import Path
-from typing import List, Dict
-import os
-from bs4 import BeautifulSoup
-
+from dataclasses import dataclass
+from typing import List
 
 @dataclass
 class Document:
     text: str
-    metadata: Dict
+    filename: str
+    path: str
+    domain: str
 
+SUPPORTED_EXTENSIONS = [".txt", ".md", ".html"]
 
-def load_file(file_path: Path) -> str:
+def load_documents(base_path: str) -> List[Document]:
     """
-    Extract text from a single file.
+    Recursively loads all supported documents from base_path.
+    Each subfolder is treated as a 'domain'.
     """
-    if file_path.suffix.lower() in [".md", ".txt"]:
-        return file_path.read_text(encoding="utf-8", errors="ignore")
+    base_path = Path(base_path)
+    if not base_path.exists():
+        raise FileNotFoundError(f"Path {base_path} does not exist")
 
-    if file_path.suffix.lower() == ".html":
-        html = file_path.read_text(encoding="utf-8", errors="ignore")
-        soup = BeautifulSoup(html, "html.parser")
-        return soup.get_text(separator=" ", strip=True)
-
-    return ""
-
-
-def load_documents(data_dir: str) -> List[Document]:
     documents = []
 
-    base_path = Path(data_dir)
-
-    for domain in os.listdir(base_path):
-        domain_path = base_path / domain
-
-        if not domain_path.is_dir():
-            continue
-
-        for file_path in domain_path.rglob("*"):
-            if file_path.suffix.lower() not in [".md", ".txt", ".html"]:
-                continue
-
-            text = load_file(file_path)
-
-            if not text.strip():
-                continue
-
-            metadata = {
-                "domain": domain,
-                "filename": file_path.name,
-                "path": str(file_path).replace("\\", "/"),
-            }
-
-            documents.append(Document(text=text, metadata=metadata))
+    for domain_dir in base_path.iterdir():
+        if domain_dir.is_dir():
+            domain = domain_dir.name
+            for file_path in domain_dir.rglob("*"):
+                if file_path.suffix.lower() in SUPPORTED_EXTENSIONS:
+                    try:
+                        text = file_path.read_text(encoding="utf-8")
+                    except UnicodeDecodeError:
+                        # fallback if utf-8 fails
+                        text = file_path.read_text(encoding="latin-1")
+                    documents.append(Document(
+                        text=text,
+                        filename=file_path.name,
+                        path=str(file_path),
+                        domain=domain
+                    ))
 
     return documents
-
-
-
